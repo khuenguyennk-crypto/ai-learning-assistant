@@ -1,0 +1,20 @@
+.send-button {
+    width: 52px;
+    height: 52px;
+    background-color: #6096f6;
+    color: white;
+    border: none;
+    border-radius: 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+}
+
+.send-button svg {
+    width: 22px;
+    height: 22px;
+    display: block;
+}

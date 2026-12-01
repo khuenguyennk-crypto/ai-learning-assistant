@@ -1,0 +1,66 @@
+/* ==========================================
+   1. GLOBAL RESET
+========================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-width: 320px;
+    min-height: 100%;
+
+    margin: 0;
+    padding: 0;
+}
+
+
+/* ==========================================
+   2. APP ROOT - FULL SCREEN
+========================================== */
+
+#root {
+    display: block;
+
+    width: 100%;
+    max-width: none;
+
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    margin: 0;
+    padding: 0;
+
+    text-align: left;
+}
+
+
+/* ==========================================
+   3. GLOBAL BODY
+========================================== */
+
+body {
+    width: 100%;
+    min-height: 100vh;
+
+    margin: 0;
+    padding: 0;
+
+    font-family: Arial, sans-serif;
+}
+
+
+/* ==========================================
+   4. RESPONSIVE
+========================================== */
+
+@media (max-width: 768px) {
+
+    #root {
+        width: 100%;
+        max-width: none;
+    }
+
+}

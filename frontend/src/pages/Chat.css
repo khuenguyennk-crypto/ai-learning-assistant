@@ -1,0 +1,575 @@
+/* ==========================================
+   1. CHAT PAGE LAYOUT
+========================================== */
+
+.chat-page {
+    display: flex;
+
+    width: 100%;
+    max-width: none;
+
+    height: 100vh;
+    height: 100dvh;
+
+    min-width: 0;
+    min-height: 0;
+
+    margin: 0;
+    padding: 0;
+
+    background: #ffffff;
+    color: #111827;
+
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.chat-page * {
+    box-sizing: border-box;
+}
+
+
+/* ==========================================
+   2. LEFT SIDEBAR
+========================================== */
+
+.chat-page .sidebar {
+    width: 260px;
+    min-width: 260px;
+    height: 100%;
+
+    background: #ffffff;
+    color: #111827;
+
+    border-right: 1px solid #e5e7eb;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 20px 16px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.chat-page .sidebar h2,
+.chat-page .sidebar h3,
+.chat-page .sidebar h4 {
+    color: #111827;
+}
+
+.chat-page .sidebar p {
+    color: #64748b;
+}
+
+.chat-page .sidebar button {
+    cursor: pointer;
+}
+
+
+/* ==========================================
+   3. CHAT AREA
+========================================== */
+
+.chat-page .chat-area {
+    flex: 1 1 0;
+
+    width: auto;
+    max-width: none;
+
+    min-width: 0;
+    min-height: 0;
+
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    margin: 0;
+    padding: 0;
+
+    background: #ffffff;
+    color: #111827;
+
+    overflow: hidden;
+}
+
+
+/* ==========================================
+   4. CHAT HEADER
+========================================== */
+
+.chat-page .chat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex-shrink: 0;
+
+    gap: 20px;
+    padding: 20px 25px;
+
+    background: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.chat-page .chat-header h2 {
+    margin: 0 0 6px;
+
+    font-size: 19px;
+    font-weight: 700;
+
+    color: #111827;
+}
+
+.chat-page .chat-header p {
+    margin: 0;
+
+    font-size: 13px;
+    color: #64748b;
+}
+
+
+/* ==========================================
+   5. CHAT CONTENT
+========================================== */
+
+.chat-page .chat-content {
+    flex: 1 1 0;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+
+    padding: 24px 25px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    background: #ffffff;
+    color: #111827;
+}
+
+.chat-page .chat-content h1,
+.chat-page .chat-content h2,
+.chat-page .chat-content h3,
+.chat-page .chat-content h4 {
+    color: #111827;
+}
+
+.chat-page .chat-content p {
+    color: #374151;
+    line-height: 1.7;
+}
+
+/* Tin nhắn AI */
+
+.chat-page .ai-message {
+    background: #f3f4f6;
+    color: #111827;
+
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+
+    padding: 14px 18px;
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+}
+
+/* Tin nhắn người dùng */
+
+.chat-page .user-message {
+    background: #e8f0ff;
+    color: #111827;
+
+    border: 1px solid #d5e4ff;
+    border-radius: 14px;
+
+    padding: 14px 18px;
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================================
+   6. QUICK ACTIONS
+========================================== */
+
+.chat-page .quick-actions {
+    display: flex;
+    flex-wrap: wrap;
+
+    flex-shrink: 0;
+
+    gap: 10px;
+    padding: 10px 25px;
+
+    background: #ffffff;
+}
+
+.chat-page .quick-actions button {
+    padding: 8px 14px;
+
+    border: 1px solid #dce4ef;
+    border-radius: 20px;
+
+    background: #f8faff;
+    color: #2563eb;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.chat-page .quick-actions button:hover {
+    background: #eaf2ff;
+    border-color: #93b4ff;
+}
+
+
+/* ==========================================
+   7. CHAT INPUT AREA
+========================================== */
+
+.chat-page .chat-input-area {
+    display: flex;
+    align-items: center;
+
+    flex-shrink: 0;
+
+    width: 100%;
+    min-width: 0;
+
+    gap: 9px;
+    padding: 12px 25px 20px;
+
+    background: #ffffff;
+    border-top: 1px solid #edf1f7;
+}
+
+.chat-page .chat-input {
+    flex: 1 1 0;
+
+    min-width: 0;
+    min-height: 52px;
+
+    border: 1px solid #dce4ef;
+    border-radius: 11px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 7px 10px;
+
+    background: #ffffff;
+    transition: 0.2s ease;
+}
+
+.chat-page .chat-input:focus-within {
+    border-color: #3882ff;
+
+    box-shadow: 0 0 0 3px
+        rgba(56, 130, 255, 0.1);
+}
+
+.chat-page .chat-input textarea {
+    flex: 1;
+
+    width: 100%;
+    min-width: 0;
+
+    border: none;
+    outline: none;
+    resize: none;
+
+    padding: 7px;
+
+    background: transparent;
+    color: #111827;
+
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.chat-page .chat-input textarea::placeholder {
+    color: #94a3b8;
+}
+
+
+/* ==========================================
+   8. SELECTED SOURCES
+========================================== */
+
+.chat-page .selected-source {
+    display: flex;
+    align-items: center;
+
+    gap: 5px;
+
+    white-space: nowrap;
+
+    color: #64748b;
+    font-size: 12px;
+}
+
+.chat-page .selected-source i {
+    color: #3882ff;
+}
+
+
+/* ==========================================
+   9. SEND BUTTON
+========================================== */
+
+.chat-page .send-btn {
+    width: 52px;
+    height: 52px;
+
+    flex-shrink: 0;
+
+    border: none;
+    border-radius: 11px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #ffffff;
+    font-size: 18px;
+
+    background: linear-gradient(
+        135deg,
+        #3882ff,
+        #1262e9
+    );
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.chat-page .send-btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+
+    box-shadow: 0 4px 12px
+        rgba(18, 98, 233, 0.25);
+}
+
+.chat-page .send-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* ==========================================
+   10. RIGHT STUDY PANEL
+========================================== */
+
+.chat-page .study-panel {
+    width: 280px;
+    min-width: 280px;
+
+    height: 100%;
+
+    padding: 24px 18px;
+
+    background: #ffffff;
+    color: #111827;
+
+    border-left: 1px solid #e5e7eb;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.chat-page .study-header {
+    margin-bottom: 24px;
+}
+
+.chat-page .study-header h3 {
+    margin: 0 0 6px;
+
+    font-size: 18px;
+    font-weight: 700;
+
+    color: #111827;
+}
+
+.chat-page .study-header p {
+    margin: 0;
+
+    color: #64748b;
+    font-size: 13px;
+}
+
+.chat-page .study-section {
+    margin-bottom: 18px;
+    padding: 18px;
+
+    background: #f8fafc;
+
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+}
+
+.chat-page .study-section h4 {
+    margin: 0 0 10px;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    color: #111827;
+}
+
+.chat-page .study-section p {
+    font-size: 13px;
+    line-height: 1.6;
+
+    color: #64748b;
+}
+
+.chat-page .study-section button {
+    width: 100%;
+    margin-top: 8px;
+    border-radius: 8px;
+}
+
+
+/* ==========================================
+   11. RESPONSIVE DESIGN
+========================================== */
+
+/* Desktop */
+
+@media (min-width: 1201px) {
+
+    .chat-page {
+        width: 100%;
+        max-width: none;
+    }
+
+    .chat-page .sidebar {
+        width: 260px;
+        min-width: 260px;
+    }
+
+    .chat-page .chat-area {
+        flex: 1;
+        max-width: none;
+    }
+
+    .chat-page .study-panel {
+        width: 280px;
+        min-width: 280px;
+    }
+}
+
+/* Laptop */
+
+@media (max-width: 1200px) {
+
+    .chat-page .sidebar {
+        width: 220px;
+        min-width: 220px;
+    }
+
+    .chat-page .study-panel {
+        width: 240px;
+        min-width: 240px;
+    }
+}
+
+/* Tablet */
+
+@media (max-width: 992px) {
+
+    .chat-page .study-panel {
+        display: none;
+    }
+
+    .chat-page .sidebar {
+        width: 220px;
+        min-width: 220px;
+    }
+
+    .chat-page .chat-area {
+        flex: 1;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+
+    .chat-page {
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+    }
+
+    .chat-page .sidebar {
+        display: none;
+    }
+
+    .chat-page .study-panel {
+        display: none;
+    }
+
+    .chat-page .chat-area {
+        width: 100%;
+        max-width: none;
+    }
+
+    .chat-page .chat-header {
+        padding: 16px;
+    }
+
+    .chat-page .chat-content {
+        padding: 16px;
+    }
+
+    .chat-page .chat-input-area {
+        padding: 10px 16px 16px;
+    }
+
+    .chat-page .quick-actions {
+        padding: 10px 16px;
+    }
+
+    .chat-page .chat-header h2 {
+        font-size: 16px;
+    }
+}
+
+/* Small Mobile */
+
+@media (max-width: 480px) {
+
+    .chat-page .chat-input-area {
+        gap: 8px;
+    }
+
+    .chat-page .send-btn {
+        width: 44px;
+        height: 44px;
+    }
+
+    .chat-page .selected-source {
+        display: none;
+    }
+}
+
+/* ==========================================
+   MODEL SELECTOR (gpt-5-mini / gpt-5)
+========================================== */
+
+.chat-page .model-select {
+    width: auto;
+    min-width: 170px;
+    flex-shrink: 0;
+}

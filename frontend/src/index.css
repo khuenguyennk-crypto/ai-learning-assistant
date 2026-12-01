@@ -1,0 +1,227 @@
+/* ==========================================
+   1. GLOBAL SETTINGS
+========================================== */
+
+:root {
+    font-family: Arial, sans-serif;
+
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+
+/* ==========================================
+   2. RESET
+========================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    min-height: 100%;
+
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    width: 100%;
+    min-width: 320px;
+    min-height: 100vh;
+
+    margin: 0;
+    padding: 0;
+
+    background: #ffffff;
+    color: #111827;
+
+    font-family: Arial, sans-serif;
+}
+
+
+/* ==========================================
+   3. REACT ROOT
+========================================== */
+
+#root {
+    width: 100%;
+    max-width: none;
+
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    margin: 0;
+    padding: 0;
+}
+
+
+/* ==========================================
+   4. BASIC ELEMENTS
+========================================== */
+
+button,
+input,
+textarea,
+select {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+}
+
+
+/* ==========================================
+   5. RESPONSIVE
+========================================== */
+
+@media (max-width: 768px) {
+
+    body,
+    #root {
+        width: 100%;
+    }
+
+}
+
+/* ==========================================
+   BỔ SUNG CẤP ĐỘ 1 - LAYOUT CHUNG
+========================================== */
+
+.app-shell {
+    min-height: 100vh;
+    background: #f8fafc;
+}
+
+.app-shell .dashboard-page {
+    min-height: auto;
+    background: transparent;
+}
+
+.app-navbar .nav-link.active {
+    color: #4f46e5;
+}
+
+.avatar-fallback {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #4f46e5;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.dashboard-search-input {
+    width: 220px;
+}
+
+.page-title {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.card-panel {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    padding: 20px;
+}
+
+.table-panel thead th {
+    font-size: 13px;
+    color: #64748b;
+    font-weight: 600;
+    background: #f8fafc;
+}
+
+.chat-page .message p:last-child {
+    margin-bottom: 0;
+}
+
+.chat-page .typing {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.chat-page .quick-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+@media (max-width: 768px) {
+    .dashboard-course-actions {
+        flex-wrap: wrap;
+    }
+
+    .dashboard-search-input {
+        width: 100%;
+    }
+}
+
+
+/* ==========================================
+   BỔ SUNG: MÔN HỌC + NGUỒN TRÍCH DẪN
+========================================== */
+
+.subject-card {
+    cursor: pointer;
+}
+
+.subject-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.dashboard-course-card:focus-visible {
+    outline: 2px solid #4f46e5;
+    outline-offset: 2px;
+}
+
+.chat-page .citation {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px dashed #d1d5db;
+}
+
+.chat-page .citation-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0;
+    background: none;
+    border: 0;
+    color: #4f46e5;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.chat-page .citation-content {
+    margin-top: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.chat-page .citation-item {
+    display: flex;
+    gap: 8px;
+    font-size: 13px;
+}

@@ -1,0 +1,152 @@
+# =========================================================
+# AI LEARNING ASSISTANT - Docker Compose (microservices)
+# Chạy:   docker compose up -d --build
+# Web:    http://localhost:5173
+# API:    http://localhost:8000/docs   (API Gateway)
+# Swagger từng service (chỉ mở trên máy bạn): 8001 auth | 8002 learning | 8003 document | 8004 knowledge | 8005 assistant
+# =========================================================
+
+x-service-defaults: &service-defaults
+  restart: unless-stopped
+  depends_on:
+    postgres:
+      condition: service_healthy
+
+services:
+
+  # ---------- PostgreSQL: 1 server, 5 database riêng (xem db/init-databases.sql) ----------
+  postgres:
+    image: postgres:16-alpine
+    container_name: ala_postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./db/init-databases.sql:/docker-entrypoint-initdb.d/init-databases.sql:ro
+    ports:
+      - "127.0.0.1:${POSTGRES_HOST_PORT:-5433}:5432"   # để DBeaver/pgAdmin xem bảng khi vẽ ERD
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  # ---------- Auth Service ----------
+  auth-service:
+    <<: *service-defaults
+    build: ./services/auth-service
+    container_name: ala_auth
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/auth_db
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_EXPIRE_MINUTES: ${JWT_EXPIRE_MINUTES:-1440}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+    ports:
+      - "127.0.0.1:8001:8000"
+
+  # ---------- Learning Service (môn học) ----------
+  learning-service:
+    <<: *service-defaults
+    build: ./services/learning-service
+    container_name: ala_learning
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/learning_db
+      DOCUMENT_SERVICE_URL: http://document-service:8000
+      ASSISTANT_SERVICE_URL: http://ai-assistant-service:8000
+    ports:
+      - "127.0.0.1:8002:8000"
+
+  # ---------- Document Service (upload + quản lý + parse tài liệu) ----------
+  document-service:
+    <<: *service-defaults
+    build: ./services/document-service
+    container_name: ala_document
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/document_db
+      STORAGE_DIR: /data/storage
+      LEARNING_SERVICE_URL: http://learning-service:8000
+      KNOWLEDGE_SERVICE_URL: http://knowledge-service:8000
+      MAX_UPLOAD_SIZE_MB: ${MAX_UPLOAD_SIZE_MB:-20}
+      ALLOWED_DOCUMENT_TYPES: ${ALLOWED_DOCUMENT_TYPES:-pdf,docx,txt}
+    volumes:
+      - document_storage:/data/storage
+    ports:
+      - "127.0.0.1:8003:8000"
+
+  # ---------- Knowledge Service (chunking, embeddings, FAISS, hybrid search) ----------
+  knowledge-service:
+    <<: *service-defaults
+    build: ./services/knowledge-service
+    container_name: ala_knowledge
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/knowledge_db
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_EMBEDDING_MODEL: ${OPENAI_EMBEDDING_MODEL:-text-embedding-3-large}
+      FAISS_DIR: /data/faiss_docs
+      CHUNK_SIZE: ${RAG_CHUNK_SIZE:-1200}
+      CHUNK_OVERLAP: ${RAG_CHUNK_OVERLAP:-200}
+      CANDIDATES: ${RAG_CANDIDATES:-20}
+      FINAL_K: ${RAG_FINAL_K:-8}
+    volumes:
+      - faiss_data:/data/faiss_docs
+    ports:
+      - "127.0.0.1:8004:8000"
+
+  # ---------- AI Assistant Service (RAG hỏi đáp + lịch sử chat) ----------
+  ai-assistant-service:
+    <<: *service-defaults
+    build: ./services/ai-assistant-service
+    container_name: ala_assistant
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/assistant_db
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      DEFAULT_CHAT_MODEL: ${DEFAULT_CHAT_MODEL:-gpt-5-mini}
+      CHAT_REASONING_EFFORT: ${CHAT_REASONING_EFFORT:-low}
+      CHAT_MEMORY_LIMIT: ${CHAT_MEMORY_LIMIT:-10}
+      RETRIEVAL_TOP_K: ${RAG_FINAL_K:-8}
+      LEARNING_SERVICE_URL: http://learning-service:8000
+      KNOWLEDGE_SERVICE_URL: http://knowledge-service:8000
+    ports:
+      - "127.0.0.1:8005:8000"
+
+  # ---------- API Gateway ----------
+  api-gateway:
+    build: ./api-gateway
+    container_name: ala_gateway
+    environment:
+      JWT_SECRET: ${JWT_SECRET}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173}
+      AUTH_SERVICE_URL: http://auth-service:8000
+      LEARNING_SERVICE_URL: http://learning-service:8000
+      DOCUMENT_SERVICE_URL: http://document-service:8000
+      KNOWLEDGE_SERVICE_URL: http://knowledge-service:8000
+      ASSISTANT_SERVICE_URL: http://ai-assistant-service:8000
+    depends_on:
+      - auth-service
+      - learning-service
+      - document-service
+      - knowledge-service
+      - ai-assistant-service
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  # ---------- Frontend ReactJS (nginx) ----------
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_GOOGLE_CLIENT_ID: ${VITE_GOOGLE_CLIENT_ID:-}
+    container_name: ala_frontend
+    depends_on:
+      - api-gateway
+    ports:
+      - "5173:80"
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  document_storage:
+  faiss_data:

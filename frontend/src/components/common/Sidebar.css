@@ -1,0 +1,329 @@
+/* ==========================================
+   1. SIDEBAR
+========================================== */
+
+.chat-page .sidebar {
+    width: 260px;
+    min-width: 260px;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 20px 16px;
+
+    background: #ffffff;
+    color: #111827;
+
+    border-right: 1px solid #e5e7eb;
+
+    overflow-y: auto;
+}
+
+
+/* ==========================================
+   2. SIDEBAR TOP
+========================================== */
+
+.sidebar-top {
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.sidebar-back-btn {
+    padding: 8px 0;
+
+    border: none;
+    background: transparent;
+
+    color: #2563eb;
+    font-size: 13px;
+
+    cursor: pointer;
+}
+
+.sidebar-back-btn:hover {
+    color: #1d4ed8;
+}
+
+.sidebar-title {
+    margin: 15px 0 0;
+
+    color: #111827;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+
+/* ==========================================
+   3. CURRENT COURSE
+========================================== */
+
+.sidebar-course {
+    padding: 22px 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.sidebar-label {
+    color: #94a3b8;
+
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.sidebar-course h3 {
+    margin: 12px 0 10px;
+
+    color: #111827;
+
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.sidebar-course-code {
+    display: inline-block;
+
+    padding: 5px 10px;
+
+    background: #eff6ff;
+    color: #2563eb;
+
+    border-radius: 7px;
+
+    font-size: 12px;
+}
+
+
+/* ==========================================
+   4. SIDEBAR SECTION
+========================================== */
+
+.sidebar-section {
+    padding: 22px 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.sidebar-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.sidebar-section-header h3 {
+    margin: 0;
+
+    color: #111827;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.sidebar-count {
+    padding: 3px 8px;
+
+    background: #f1f5f9;
+    color: #64748b;
+
+    border-radius: 10px;
+
+    font-size: 12px;
+}
+
+.sidebar-description {
+    margin: 12px 0 20px;
+
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+
+/* ==========================================
+   5. SOURCES
+========================================== */
+
+.sidebar-select-all,
+.sidebar-document {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 10px;
+    padding: 11px 10px;
+
+    border-radius: 8px;
+
+    color: #374151;
+    font-size: 12px;
+
+    cursor: pointer;
+}
+
+.sidebar-select-all {
+    font-weight: 600;
+}
+
+.sidebar-documents {
+    display: flex;
+    flex-direction: column;
+
+    gap: 5px;
+    margin-top: 8px;
+}
+
+.sidebar-document {
+    background: #f8fafc;
+    border: 1px solid #f1f5f9;
+}
+
+.sidebar-document:hover {
+    background: #eff6ff;
+}
+
+.sidebar-select-all input,
+.sidebar-document input {
+    margin-top: 2px;
+
+    accent-color: #2563eb;
+    cursor: pointer;
+}
+
+.sidebar-document span {
+    min-width: 0;
+
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.sidebar-source-count {
+    margin-top: 15px;
+
+    color: #64748b;
+    font-size: 11px;
+}
+
+
+/* ==========================================
+   6. CHAT HISTORY
+========================================== */
+
+.sidebar-history-section {
+    flex: 1;
+}
+
+.sidebar-history {
+    display: flex;
+    flex-direction: column;
+
+    gap: 6px;
+    margin-top: 18px;
+}
+
+.sidebar-history-item {
+    padding: 12px 10px;
+
+    background: #f8fafc;
+    border-radius: 8px;
+
+    color: #475569;
+    font-size: 12px;
+
+    line-height: 1.5;
+}
+
+.sidebar-history-item span {
+    display: block;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+
+/* ==========================================
+   7. SIDEBAR FOOTER
+========================================== */
+
+.sidebar-footer {
+    padding-top: 15px;
+
+    color: #94a3b8;
+    font-size: 11px;
+    text-align: center;
+}
+
+
+/* ==========================================
+   8. RESPONSIVE
+========================================== */
+
+@media (max-width: 1200px) {
+
+    .chat-page .sidebar {
+        width: 220px;
+        min-width: 220px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .chat-page .sidebar {
+        display: none;
+    }
+}
+
+/* ==========================================
+   8. BỔ SUNG CẤP ĐỘ 1 - LỊCH SỬ CHAT
+========================================== */
+
+.sidebar-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.sidebar-document {
+    align-items: center;
+}
+
+.sidebar-history-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    border: 1px solid transparent;
+}
+
+.sidebar-history-item span {
+    flex: 1;
+    min-width: 0;
+}
+
+.sidebar-history-item:hover {
+    background: #eff6ff;
+}
+
+.sidebar-history-item.active {
+    background: #eef2ff;
+    border-color: #c7d2fe;
+    color: #3730a3;
+    font-weight: 600;
+}
+
+.sidebar-history-delete {
+    border: none;
+    background: transparent;
+    color: #94a3b8;
+    padding: 2px;
+    line-height: 0;
+    opacity: 0;
+}
+
+.sidebar-history-item:hover .sidebar-history-delete,
+.sidebar-history-item.active .sidebar-history-delete {
+    opacity: 1;
+}
+
+.sidebar-history-delete:hover {
+    color: #dc2626;
+}
