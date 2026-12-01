@@ -1,5 +1,3 @@
-"""Chuyển tiếp (reverse proxy) request sang service đích, hỗ trợ cả streaming (SSE, tải file)."""
-
 import httpx
 from fastapi import Request, Response
 from fastapi.responses import JSONResponse, StreamingResponse
