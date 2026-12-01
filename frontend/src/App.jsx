@@ -12,13 +12,11 @@ function App() {
         <Routes>
             <Route path="/login" element={<Login />} />
 
-            {/* Các trang cần đăng nhập, có thanh điều hướng */}
             <Route element={<ProtectedRoute><AppLayout /></ProtectedRoute>}>
                 <Route path="/" element={<Subjects />} />
                 <Route path="/documents" element={<Documents />} />
             </Route>
 
-            {/* Trang chat toàn màn hình */}
             <Route path="/subjects/:subjectId/chat" element={<ProtectedRoute><Chat /></ProtectedRoute>} />
 
             <Route path="*" element={<Navigate to="/" replace />} />

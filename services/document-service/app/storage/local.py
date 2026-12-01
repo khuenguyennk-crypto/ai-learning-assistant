@@ -1,5 +1,3 @@
-"""Lưu file tài liệu trên đĩa: <STORAGE_DIR>/subject_<id>/<uuid>.<đuôi>  (tên gốc lưu trong CSDL)."""
-
 import uuid
 from pathlib import Path
 
@@ -19,7 +17,6 @@ def absolute_path(stored_path: str) -> Path:
 
 
 def save_upload(file: UploadFile, subject_id: int, extension: str) -> tuple[str, int]:
-    """Ghi file theo từng khối 1MB, dừng ngay nếu vượt dung lượng cho phép. Trả về (đường dẫn tương đối, số byte)."""
     relative = f"subject_{subject_id}/{uuid.uuid4().hex}.{extension}"
     target = absolute_path(relative)
     target.parent.mkdir(parents=True, exist_ok=True)

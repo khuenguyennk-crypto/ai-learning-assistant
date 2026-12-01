@@ -14,11 +14,7 @@ from ..schemas import (IndexRequest, KnowledgeDocumentOut, SearchHit, SearchRequ
 router = APIRouter(prefix="/knowledge", tags=["Knowledge Base"])
 
 
-# ------------------------------------------------------------------
-# API nội bộ (document-service gọi, KHÔNG được Gateway công khai)
-# ------------------------------------------------------------------
-@router.post("/documents", response_model=KnowledgeDocumentOut, status_code=202,
-             summary="[Nội bộ] Đưa tài liệu vào kho tri thức (chunk -> embedding -> FAISS, chạy nền)")
+@router.post("/documents", response_model=KnowledgeDocumentOut, status_code=202, summary="[Nội bộ] Đưa tài liệu vào kho tri thức (chunk -> embedding -> FAISS, chạy nền)")
 def index_document(body: IndexRequest, background: BackgroundTasks, db: Session = Depends(get_db)):
     row = db.get(KnowledgeDocument, body.doc_id)
     if row is None:
@@ -33,8 +29,7 @@ def index_document(body: IndexRequest, background: BackgroundTasks, db: Session 
     return row
 
 
-@router.get("/documents/{doc_id}", response_model=KnowledgeDocumentOut,
-            summary="[Nội bộ] Trạng thái / tiến trình đánh chỉ mục của một tài liệu")
+@router.get("/documents/{doc_id}", response_model=KnowledgeDocumentOut, summary="[Nội bộ] Trạng thái / tiến trình đánh chỉ mục của một tài liệu")
 def get_indexing_status(doc_id: int, db: Session = Depends(get_db)):
     row = db.get(KnowledgeDocument, doc_id)
     if row is None:
@@ -42,8 +37,7 @@ def get_indexing_status(doc_id: int, db: Session = Depends(get_db)):
     return row
 
 
-@router.delete("/documents/{doc_id}", status_code=204,
-               summary="[Nội bộ] Xóa tài liệu khỏi kho tri thức (xóa cả vector)")
+@router.delete("/documents/{doc_id}", status_code=204, summary="[Nội bộ] Xóa tài liệu khỏi kho tri thức (xóa cả vector)")
 def delete_from_knowledge(doc_id: int, db: Session = Depends(get_db)):
     vector_store.delete_document_vectors(doc_id)
     row = db.get(KnowledgeDocument, doc_id)
@@ -52,11 +46,8 @@ def delete_from_knowledge(doc_id: int, db: Session = Depends(get_db)):
         db.commit()
 
 
-# ------------------------------------------------------------------
-# API công khai qua Gateway (có X-User-Id => chỉ thấy tri thức của chính mình)
-# ------------------------------------------------------------------
-@router.get("/documents", response_model=list[KnowledgeDocumentOut],
-            summary="Các tài liệu trong kho tri thức của tôi")
+
+@router.get("/documents", response_model=list[KnowledgeDocumentOut], summary="Các tài liệu trong kho tri thức của tôi")
 def list_knowledge_documents(
     subject_id: int | None = Query(default=None),
     user_id: int = Depends(current_user_id),
@@ -68,8 +59,7 @@ def list_knowledge_documents(
     return db.scalars(stmt.order_by(KnowledgeDocument.doc_id)).all()
 
 
-@router.post("/search", response_model=SearchResponse,
-             summary="Tìm đoạn văn liên quan trong một môn học (Hybrid: BM25 + ngữ nghĩa, gộp RRF)")
+@router.post("/search", response_model=SearchResponse, summary="Tìm đoạn văn liên quan trong một môn học (Hybrid: BM25 + ngữ nghĩa, gộp RRF)")
 def search(body: SearchRequest, user_id: int = Depends(current_user_id), db: Session = Depends(get_db)):
     doc_ids = list(db.scalars(
         select(KnowledgeDocument.doc_id).where(

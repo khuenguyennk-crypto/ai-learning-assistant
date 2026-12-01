@@ -11,7 +11,6 @@ from .routes import knowledge
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     init_db()
-    # Service khởi động lại giữa chừng => các tác vụ đang chạy đã mất, đánh dấu lỗi để người dùng bấm đọc lại
     with SessionLocal() as db:
         db.execute(update(KnowledgeDocument).where(KnowledgeDocument.status == "PROCESSING").values(
             status="FAILED", progress=0, error_message="Bị gián đoạn do service khởi động lại. Hãy đọc lại tài liệu."))

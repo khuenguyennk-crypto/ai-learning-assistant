@@ -56,8 +56,7 @@ def get_subject(subject_id: int, user_id: int = Depends(current_user_id), db: Se
 
 
 @router.put("/subjects/{subject_id}", response_model=SubjectOut, summary="Sửa môn học")
-def update_subject(subject_id: int, body: SubjectUpdate, user_id: int = Depends(current_user_id),
-                   db: Session = Depends(get_db)):
+def update_subject(subject_id: int, body: SubjectUpdate, user_id: int = Depends(current_user_id), db: Session = Depends(get_db)):
     subject = _get_owned(db, subject_id, user_id)
     for field, value in body.model_dump(exclude_unset=True).items():
         if value is not None:
@@ -72,7 +71,6 @@ def update_subject(subject_id: int, body: SubjectUpdate, user_id: int = Depends(
 
 
 def _cascade_delete(subject_id: int, owner_id: int) -> None:
-    """Xóa dữ liệu của môn học ở các service khác (tài liệu + vector, lịch sử chat)."""
     targets = {
         "document-service": f"{settings.document_service_url}/internal/subjects/{subject_id}/documents",
         "ai-assistant-service": f"{settings.assistant_service_url}/internal/subjects/{subject_id}/conversations",
@@ -93,8 +91,6 @@ def delete_subject(subject_id: int, user_id: int = Depends(current_user_id), db:
     db.commit()
 
 
-# ---- API nội bộ: các service khác dùng để kiểm tra quyền sở hữu môn học (không qua Gateway) ----
-@router.get("/internal/subjects/{subject_id}", response_model=SubjectOut, tags=["Internal"],
-            summary="[Nội bộ] Kiểm tra môn học có thuộc owner_id không")
+@router.get("/internal/subjects/{subject_id}", response_model=SubjectOut, tags=["Internal"], summary="[Nội bộ] Kiểm tra môn học có thuộc owner_id không")
 def internal_get_subject(subject_id: int, owner_id: int = Query(...), db: Session = Depends(get_db)):
     return _get_owned(db, subject_id, owner_id)

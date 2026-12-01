@@ -1,5 +1,3 @@
-"""Lưu / đọc hội thoại trong CSDL của assistant-service."""
-
 from datetime import datetime, timezone
 
 from fastapi import HTTPException
@@ -45,7 +43,6 @@ def save_bot_message(db: Session, conv: Conversation, content: str, sources: lis
 
 
 def load_history(db: Session, conv: Conversation, before_message_id: int) -> list:
-    """Bộ nhớ hội thoại: các tin nhắn gần nhất TRƯỚC câu hỏi hiện tại (tối đa chat_memory_limit)."""
     rows = db.scalars(
         select(Message).where(Message.conversation_id == conv.id, Message.id < before_message_id)
         .order_by(Message.id.desc()).limit(settings.chat_memory_limit)

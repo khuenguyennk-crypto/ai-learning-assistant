@@ -1,5 +1,3 @@
-"""Gọi sang service khác (REST)."""
-
 import httpx
 from fastapi import HTTPException
 
@@ -7,7 +5,6 @@ from .config import settings
 
 
 def verify_subject(subject_id: int, owner_id: int) -> dict:
-    """Hỏi learning-service xem môn học có thuộc người dùng không."""
     try:
         response = httpx.get(
             f"{settings.learning_service_url}/internal/subjects/{subject_id}",
@@ -23,7 +20,6 @@ def verify_subject(subject_id: int, owner_id: int) -> dict:
 
 
 def delete_from_knowledge(document_id: int) -> None:
-    """Xóa vector của tài liệu ở knowledge-service."""
     try:
         httpx.delete(f"{settings.knowledge_service_url}/knowledge/documents/{document_id}", timeout=60).raise_for_status()
     except httpx.HTTPError:

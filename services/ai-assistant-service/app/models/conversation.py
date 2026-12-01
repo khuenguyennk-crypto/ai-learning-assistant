@@ -7,7 +7,6 @@ from ..database import Base
 
 
 class Conversation(Base):
-    """Một cuộc hội thoại của người dùng về một môn học (user_id / subject_id tham chiếu logic sang service khác)."""
 
     __tablename__ = "conversations"
 
@@ -30,7 +29,7 @@ class Message(Base):
     conversation_id: Mapped[int] = mapped_column(ForeignKey("conversations.id", ondelete="CASCADE"), index=True)
     role: Mapped[str] = mapped_column(String(20))  # "user" | "assistant"
     content: Mapped[str] = mapped_column(Text)
-    sources: Mapped[list | None] = mapped_column(JSON, nullable=True)  # nguồn trích dẫn của câu trả lời
+    sources: Mapped[list | None] = mapped_column(JSON, nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
     conversation: Mapped[Conversation] = relationship(back_populates="messages")

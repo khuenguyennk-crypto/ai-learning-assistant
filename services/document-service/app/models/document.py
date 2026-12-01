@@ -12,7 +12,6 @@ STATUS_FAILED = "FAILED"
 
 
 class Document(Base):
-    """Tài liệu học tập. subject_id / owner_id tham chiếu logic sang learning-service / auth-service."""
 
     __tablename__ = "documents"
 
@@ -23,7 +22,7 @@ class Document(Base):
     original_name: Mapped[str] = mapped_column(String(255))
     file_type: Mapped[str] = mapped_column(String(10))
     file_size: Mapped[int] = mapped_column(BigInteger, default=0)
-    stored_path: Mapped[str] = mapped_column(String(500))  # đường dẫn tương đối trong STORAGE_DIR
+    stored_path: Mapped[str] = mapped_column(String(500))
     status: Mapped[str] = mapped_column(String(20), default=STATUS_PENDING)
     progress: Mapped[int] = mapped_column(default=0)
     error_message: Mapped[str] = mapped_column(Text, default="")

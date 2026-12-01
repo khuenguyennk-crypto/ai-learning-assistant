@@ -13,7 +13,6 @@ class Settings(BaseSettings):
     chunk_overlap: int = 200
     embed_batch_size: int = 64
 
-    # Hybrid search: mỗi nhánh (từ khóa / ngữ nghĩa) lấy `candidates` đoạn, gộp bằng RRF rồi giữ `final_k` đoạn
     candidates: int = 20
     final_k: int = 8
     rrf_k: int = 60

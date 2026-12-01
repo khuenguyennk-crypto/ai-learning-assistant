@@ -26,10 +26,8 @@ function Chat() {
     const [model, setModel] = useState(DEFAULT_MODEL);
     const abortRef = useRef(null);
 
-    // Rời trang khi bot đang trả lời -> ngắt kết nối stream
     useEffect(() => () => abortRef.current?.abort(), []);
 
-    // Tải thông tin môn, tài liệu và lịch sử chat
     useEffect(() => {
         Promise.all([getSubject(subjectId), getDocuments({ subject_id: subjectId }), getConversations(subjectId)])
             .then(([s, docs, convs]) => {
@@ -40,9 +38,8 @@ function Chat() {
             .catch((err) => setError(errorMessage(err, "Không mở được môn học")));
     }, [subjectId]);
 
-    // Mở 1 hội thoại cũ -> tải lại toàn bộ tin nhắn từ CSDL
     const openConversation = useCallback(async (id) => {
-        if (sending) return; // đang nhận câu trả lời thì chưa cho chuyển hội thoại
+        if (sending) return;
         setActiveId(id);
         setError("");
         try {
@@ -73,7 +70,6 @@ function Chat() {
         setError("");
         setSending(true);
 
-        // Hiện tin nhắn của user ngay lập tức; câu trả lời của bot sẽ hiện dần khi stream về
         const userKey = `temp-${Date.now()}`;
         const botKey = `${userKey}-bot`;
         setMessages((list) => [...list, { id: userKey, key: userKey, role: "user", content: text }]);
@@ -83,11 +79,10 @@ function Chat() {
             setConversations((list) => [conversation, ...list.filter((c) => c.id !== conversation.id)]);
         };
 
-        // Giữ nguyên `key` khi thay tin nhắn tạm bằng tin nhắn thật để React không dựng lại component
         const replaceMessage = (key, real) =>
             setMessages((list) => list.map((m) => (m.key === key ? { ...real, key } : m)));
 
-        let saved = false; // server đã lưu tin nhắn của user chưa
+        let saved = false;
         abortRef.current = new AbortController();
 
         try {
@@ -105,7 +100,7 @@ function Chat() {
                                 : [...list, { id: botKey, key: botKey, role: "assistant", content: data.text }]
                         );
                     } else if (event === "done") {
-                        replaceMessage(botKey, data.bot_message); // kèm nguồn trích dẫn
+                        replaceMessage(botKey, data.bot_message);
                         updateConversation(data.conversation);
                     } else if (event === "error") {
                         throw new Error(data.detail);
@@ -115,7 +110,6 @@ function Chat() {
             );
         } catch (err) {
             if (err.name === "AbortError") return;
-            // Chưa gửi được thì bỏ tin nhắn tạm; đã lưu rồi thì giữ lại, chỉ bỏ phần trả lời dở dang
             setMessages((list) => list.filter((m) => m.key !== botKey && (saved || m.key !== userKey)));
             setError(err.message || "Gửi tin nhắn thất bại");
         } finally {

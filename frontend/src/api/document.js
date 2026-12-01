@@ -16,7 +16,6 @@ export const uploadDocument = ({ subject_id, title, file }, onProgress) => {
 
 export const deleteDocument = (id) => api.delete(`/documents/${id}`);
 
-// Đọc tài liệu (parse -> chunk -> embedding -> FAISS). Chạy nền, theo dõi bằng getDocuments()
 export const processDocument = (id) => api.post(`/documents/${id}/process`).then((r) => r.data);
 
 export const downloadDocument = (doc) => downloadFile(`/documents/${doc.id}/download`, doc.original_name || doc.title);

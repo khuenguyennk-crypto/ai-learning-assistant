@@ -8,8 +8,6 @@ export const getMessages = (conversationId) =>
 
 export const deleteConversation = (conversationId) => api.delete(`/chat/conversations/${conversationId}`);
 
-// Hỏi đáp dạng streaming (Server-Sent Events qua fetch, vì EventSource không gửi được JWT/POST).
-// onEvent(event, data) được gọi cho từng sự kiện: "meta" | "token" | "done" | "error"
 export async function streamMessage({ content, conversationId, subjectId, model }, onEvent, signal) {
     const res = await fetch(`${import.meta.env.VITE_API_URL || ""}/api/chat/stream`, {
         method: "POST",
@@ -52,7 +50,6 @@ export async function streamMessage({ content, conversationId, subjectId, model 
         if (done) break;
         buffer += decoder.decode(value, { stream: true });
 
-        // Mỗi sự kiện kết thúc bằng một dòng trống
         let end;
         while ((end = buffer.indexOf("\n\n")) !== -1) {
             const block = buffer.slice(0, end);

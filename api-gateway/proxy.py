@@ -5,12 +5,11 @@ from fastapi import Request, Response
 from fastapi.responses import JSONResponse, StreamingResponse
 from starlette.background import BackgroundTask
 
-# Header "hop-by-hop" không được chuyển tiếp
 HOP_HEADERS = {
     "connection", "keep-alive", "proxy-authenticate", "proxy-authorization", "te", "trailers",
     "transfer-encoding", "upgrade", "host", "content-length",
 }
-# Không cho client tự gắn danh tính: Gateway sẽ gắn X-User-Id sau khi kiểm tra JWT
+
 DROP_REQUEST_HEADERS = HOP_HEADERS | {"authorization", "x-user-id"}
 
 client = httpx.AsyncClient(timeout=httpx.Timeout(connect=10, read=300, write=120, pool=10))

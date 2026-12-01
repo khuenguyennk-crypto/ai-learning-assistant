@@ -1,7 +1,3 @@
-/* ==========================================
-   1. CHAT PAGE LAYOUT
-========================================== */
-
 .chat-page {
     display: flex;
 
@@ -29,9 +25,6 @@
 }
 
 
-/* ==========================================
-   2. LEFT SIDEBAR
-========================================== */
 
 .chat-page .sidebar {
     width: 260px;
@@ -67,9 +60,6 @@
 }
 
 
-/* ==========================================
-   3. CHAT AREA
-========================================== */
 
 .chat-page .chat-area {
     flex: 1 1 0;
@@ -95,9 +85,6 @@
 }
 
 
-/* ==========================================
-   4. CHAT HEADER
-========================================== */
 
 .chat-page .chat-header {
     display: flex;
@@ -130,9 +117,6 @@
 }
 
 
-/* ==========================================
-   5. CHAT CONTENT
-========================================== */
 
 .chat-page .chat-content {
     flex: 1 1 0;
@@ -162,7 +146,7 @@
     line-height: 1.7;
 }
 
-/* Tin nhắn AI */
+
 
 .chat-page .ai-message {
     background: #f3f4f6;
@@ -176,8 +160,6 @@
 
     overflow-wrap: anywhere;
 }
-
-/* Tin nhắn người dùng */
 
 .chat-page .user-message {
     background: #e8f0ff;
@@ -193,9 +175,6 @@
 }
 
 
-/* ==========================================
-   6. QUICK ACTIONS
-========================================== */
 
 .chat-page .quick-actions {
     display: flex;
@@ -232,9 +211,6 @@
 }
 
 
-/* ==========================================
-   7. CHAT INPUT AREA
-========================================== */
 
 .chat-page .chat-input-area {
     display: flex;
@@ -302,9 +278,6 @@
 }
 
 
-/* ==========================================
-   8. SELECTED SOURCES
-========================================== */
 
 .chat-page .selected-source {
     display: flex;
@@ -323,9 +296,6 @@
 }
 
 
-/* ==========================================
-   9. SEND BUTTON
-========================================== */
 
 .chat-page .send-btn {
     width: 52px;
@@ -366,9 +336,6 @@
 }
 
 
-/* ==========================================
-   10. RIGHT STUDY PANEL
-========================================== */
 
 .chat-page .study-panel {
     width: 280px;
@@ -440,11 +407,7 @@
 }
 
 
-/* ==========================================
-   11. RESPONSIVE DESIGN
-========================================== */
 
-/* Desktop */
 
 @media (min-width: 1201px) {
 
@@ -469,8 +432,6 @@
     }
 }
 
-/* Laptop */
-
 @media (max-width: 1200px) {
 
     .chat-page .sidebar {
@@ -483,8 +444,6 @@
         min-width: 240px;
     }
 }
-
-/* Tablet */
 
 @media (max-width: 992px) {
 
@@ -501,8 +460,6 @@
         flex: 1;
     }
 }
-
-/* Mobile */
 
 @media (max-width: 768px) {
 
@@ -546,8 +503,6 @@
     }
 }
 
-/* Small Mobile */
-
 @media (max-width: 480px) {
 
     .chat-page .chat-input-area {
@@ -564,9 +519,7 @@
     }
 }
 
-/* ==========================================
-   MODEL SELECTOR (gpt-5-mini / gpt-5)
-========================================== */
+
 
 .chat-page .model-select {
     width: auto;

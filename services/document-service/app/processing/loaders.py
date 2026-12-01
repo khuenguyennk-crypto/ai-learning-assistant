@@ -1,12 +1,3 @@
-"""
-Đọc file tài liệu (PDF / DOCX / TXT) thành danh sách "trang" để chunking + trích dẫn nguồn.
-
-Mỗi phần tử: {"page": số thứ tự, "label": "trang" | "phần", "text": nội dung}
-  - PDF : đúng số trang của file.
-  - DOCX: số trang theo dấu ngắt trang Word đã lưu trong file; nếu không có thì chia thành các "phần" (~3000 ký tự).
-  - TXT : chia thành các "phần" (~3000 ký tự).
-"""
-
 import codecs
 
 TXT_SECTION_CHARS = 3000
@@ -26,7 +17,6 @@ def load_pages(path, file_type):
 
 
 def _split_sections(text):
-    """Chia văn bản dài thành các "phần" ~TXT_SECTION_CHARS ký tự, ngắt theo dòng."""
     sections, current, size = [], [], 0
     for line in text.splitlines(keepends=True):
         pieces = [line[i:i + TXT_SECTION_CHARS] for i in range(0, len(line), TXT_SECTION_CHARS)] or [line]
@@ -93,7 +83,7 @@ def _load_txt(path):
         text = raw.decode("utf-16")
     else:
         text = raw.decode("latin-1")
-        for encoding in ("utf-8-sig", "cp1258"):  # cp1258 = tiếng Việt Windows
+        for encoding in ("utf-8-sig", "cp1258"):
             try:
                 text = raw.decode(encoding)
                 break

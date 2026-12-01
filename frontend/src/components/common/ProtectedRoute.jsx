@@ -2,7 +2,6 @@ import { Navigate } from "react-router-dom";
 
 import { useAuth } from "../../context/AuthContext";
 
-// Chặn trang khi chưa đăng nhập
 function ProtectedRoute({ children }) {
     const { user, loading } = useAuth();
 

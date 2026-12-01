@@ -27,8 +27,7 @@ def _get_owned(db: Session, document_id: int, owner_id: int) -> Document:
     return doc
 
 
-@router.post("/documents", response_model=DocumentOut, status_code=201,
-             summary="Upload tài liệu (PDF, DOCX, TXT) vào một môn học")
+@router.post("/documents", response_model=DocumentOut, status_code=201, summary="Upload tài liệu (PDF, DOCX, TXT) vào một môn học")
 def upload_document(
     subject_id: int = Form(...),
     title: str | None = Form(default=None),
@@ -90,10 +89,8 @@ def download_document(document_id: int, user_id: int = Depends(current_user_id),
     return FileResponse(path, filename=doc.original_name)
 
 
-@router.post("/documents/{document_id}/process", response_model=DocumentOut, status_code=202,
-             summary="Đọc tài liệu: parse -> chunk -> embedding -> FAISS (chạy nền)")
-def process_document(document_id: int, background: BackgroundTasks, user_id: int = Depends(current_user_id),
-                     db: Session = Depends(get_db)):
+@router.post("/documents/{document_id}/process", response_model=DocumentOut, status_code=202, summary="Đọc tài liệu: parse -> chunk -> embedding -> FAISS (chạy nền)")
+def process_document(document_id: int, background: BackgroundTasks, user_id: int = Depends(current_user_id), db: Session = Depends(get_db)):
     doc = _get_owned(db, document_id, user_id)
     if doc.status == STATUS_PROCESSING:
         raise HTTPException(status_code=409, detail="Tài liệu đang được đọc, vui lòng đợi.")
@@ -115,9 +112,7 @@ def delete_document(document_id: int, user_id: int = Depends(current_user_id), d
     _remove(db, _get_owned(db, document_id, user_id))
 
 
-# ---- API nội bộ: learning-service gọi khi xóa môn học ----
-@router.delete("/internal/subjects/{subject_id}/documents", status_code=204, tags=["Internal"],
-               summary="[Nội bộ] Xóa toàn bộ tài liệu của một môn học")
+@router.delete("/internal/subjects/{subject_id}/documents", status_code=204, tags=["Internal"], summary="[Nội bộ] Xóa toàn bộ tài liệu của một môn học")
 def internal_delete_subject_documents(subject_id: int, owner_id: int = Query(...), db: Session = Depends(get_db)):
     docs = db.scalars(select(Document).where(Document.subject_id == subject_id, Document.owner_id == owner_id)).all()
     for doc in docs:

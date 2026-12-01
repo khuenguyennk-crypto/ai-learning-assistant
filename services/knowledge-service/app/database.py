@@ -1,5 +1,3 @@
-"""Kết nối CSDL riêng của service (SQLAlchemy 2.0 + PostgreSQL)."""
-
 import logging
 import time
 
@@ -20,7 +18,6 @@ class Base(DeclarativeBase):
 
 
 def get_db():
-    """Dependency: mỗi request một session, đóng khi xong."""
     db = SessionLocal()
     try:
         yield db
@@ -29,8 +26,7 @@ def get_db():
 
 
 def init_db(retries: int = 30, delay: float = 2.0) -> None:
-    """Tạo bảng nếu chưa có. Thử lại vài lần phòng khi PostgreSQL chưa sẵn sàng."""
-    from . import models  # noqa: F401  (nạp model để Base biết các bảng)
+    from . import models  
 
     for attempt in range(1, retries + 1):
         try:

@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { ChevronDown, ChevronRight, FileText } from "lucide-react";
 
-// Danh sách nguồn trích dẫn của một câu trả lời: [{ n, label, snippet }]
 function SourceCitation({ sources = [] }) {
     const [open, setOpen] = useState(false);
 

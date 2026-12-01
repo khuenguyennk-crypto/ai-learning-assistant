@@ -1,5 +1,3 @@
-"""Các prompt và câu thông báo cố định của chatbot (RAG có trích dẫn nguồn)."""
-
 NOT_FOUND_TEXT = "Tôi không tìm thấy thông tin này trong tài liệu của môn học."
 
 NO_DOCUMENTS_TEXT = (
@@ -7,7 +5,6 @@ NO_DOCUMENTS_TEXT = (
     "Hãy vào trang Tài liệu, upload file và bấm \"Đọc tài liệu\"."
 )
 
-# Cùng tinh thần với prompt trong chatbot.py: chỉ dùng ngữ cảnh, không biết thì nói không biết, luôn trích nguồn.
 ANSWER_SYSTEM_PROMPT = (
     "Bạn là trợ lý học tập nghiêm túc, luôn trích dẫn nguồn, của môn học \"{subject}\". "
     "Hãy trả lời câu hỏi CHỈ dựa trên phần NGỮ CẢNH bên dưới (trích từ tài liệu của môn học).\n\n"

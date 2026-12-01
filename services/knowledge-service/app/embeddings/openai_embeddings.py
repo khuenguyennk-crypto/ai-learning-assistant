@@ -1,5 +1,3 @@
-"""Embedding model (OpenAI) - dùng chung cho lúc đánh chỉ mục và lúc tìm kiếm."""
-
 from functools import lru_cache
 
 from langchain_openai import OpenAIEmbeddings

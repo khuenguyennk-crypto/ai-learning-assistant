@@ -1,11 +1,3 @@
-"""
-Chia nhỏ văn bản (chunking).
-
-Ghép cả tài liệu thành MỘT văn bản liên tục rồi chia chunk (mặc định 1200 ký tự, chồng 200, có start_index).
-Số trang được suy ra từ vị trí của chunk trong tài liệu, nên chunk vắt qua hai trang sẽ có
-page (trang đầu) và page_end (trang cuối) khác nhau -> dùng để trích dẫn nguồn.
-"""
-
 from bisect import bisect_right
 
 from langchain_text_splitters import RecursiveCharacterTextSplitter
@@ -14,10 +6,6 @@ PAGE_JOINER = "\n\n"
 
 
 def split_document(pages, base_metadata, chunk_size, chunk_overlap):
-    """
-    pages: [{"page": int, "label": str, "text": str}]
-    Trả về (danh sách text, danh sách metadata). Metadata mỗi chunk = base_metadata + page, page_end, page_label, start_index.
-    """
     full_text, starts = "", []  # starts[i] = vị trí bắt đầu của trang thứ i trong full_text
     for page in pages:
         if full_text:

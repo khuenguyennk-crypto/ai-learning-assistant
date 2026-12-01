@@ -1,5 +1,3 @@
-"""Xác thực JWT tại Gateway. Các service phía sau chỉ tin header X-User-Id do Gateway gắn."""
-
 import jwt
 from fastapi import Header, HTTPException
 

@@ -1,5 +1,3 @@
-"""Lấy user hiện tại từ header X-User-Id do API Gateway gắn vào sau khi xác thực JWT."""
-
 from fastapi import Header, HTTPException
 
 

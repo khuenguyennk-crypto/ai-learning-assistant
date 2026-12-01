@@ -7,7 +7,6 @@ from ..database import Base
 
 
 class Subject(Base):
-    """Môn học. owner_id là users.id bên auth-service (không có khóa ngoại vì khác CSDL)."""
 
     __tablename__ = "subjects"
     __table_args__ = (UniqueConstraint("owner_id", "code", name="uq_subject_owner_code"),)
@@ -18,5 +17,4 @@ class Subject(Base):
     name: Mapped[str] = mapped_column(String(255))
     description: Mapped[str] = mapped_column(Text, default="")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
-    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(),
-                                                 onupdate=func.now())
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())

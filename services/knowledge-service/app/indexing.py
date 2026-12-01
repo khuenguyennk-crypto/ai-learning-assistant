@@ -1,5 +1,3 @@
-"""Tác vụ nền: chunking -> embedding -> lưu FAISS, cập nhật tiến trình (%) vào CSDL."""
-
 import logging
 
 from . import vector_store
@@ -58,7 +56,7 @@ def run_indexing(req: IndexRequest) -> None:
 
         vector_store.save_document_vectors(req.doc_id, texts, vectors, metadatas)
         _update(req.doc_id, status="COMPLETED", progress=100, chunk_count=len(texts), error_message="")
-    except Exception as exc:  # noqa: BLE001 - mọi lỗi đều phải báo về cho document-service
+    except Exception as exc:  
         logger.exception("Đánh chỉ mục tài liệu %s thất bại", req.doc_id)
         vector_store.delete_document_vectors(req.doc_id)
         _update(req.doc_id, status="FAILED", progress=0, chunk_count=0, error_message=_friendly_error(exc))

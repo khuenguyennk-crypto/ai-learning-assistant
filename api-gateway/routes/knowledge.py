@@ -4,7 +4,6 @@ from config import settings
 from proxy import forward
 from security import require_user
 
-# Chỉ công khai 2 API an toàn; các API đánh chỉ mục/xóa vector là nội bộ (document-service gọi trực tiếp)
 router = APIRouter(prefix="/api/knowledge", tags=["Knowledge Base"])
 BASE = settings.knowledge_service_url
 

@@ -1,10 +1,3 @@
-"""
-Tác vụ nền "đọc tài liệu":
-  1. parse file -> các trang (document-service)
-  2. gửi các trang sang knowledge-service để chunk + embedding + lưu FAISS
-  3. theo dõi tiến trình của knowledge-service và cập nhật vào bảng documents
-"""
-
 import logging
 import time
 from datetime import datetime, timezone
@@ -70,7 +63,7 @@ def run_ingestion(document_id: int) -> None:
 
         _update(document_id, status=STATUS_COMPLETED, progress=100, error_message="",
                 processed_at=datetime.now(timezone.utc))
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         logger.exception("Đọc tài liệu %s thất bại", document_id)
         try:
             httpx.delete(f"{kb}/knowledge/documents/{document_id}", timeout=30)

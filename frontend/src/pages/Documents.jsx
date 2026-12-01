@@ -53,10 +53,8 @@ function Documents() {
 
     useEffect(() => {
         loadDocuments();
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [filterSubject]);
 
-    // Có tài liệu đang được đọc -> hỏi lại server mỗi 1,5 giây để cập nhật thanh tiến trình
     const hasProcessing = documents.some((d) => d.status === "PROCESSING");
     useEffect(() => {
         if (!hasProcessing) return undefined;
@@ -86,7 +84,6 @@ function Documents() {
         }
     };
 
-    // Đọc tài liệu -> kho tri thức. Bấm lại = xóa vector cũ và tạo mới
     const handleProcess = async (doc) => {
         if (doc.status === "COMPLETED" &&
             !window.confirm(`Đọc lại "${doc.title}"? Vector cũ sẽ bị xóa và tạo mới.`)) return;
@@ -120,7 +117,7 @@ function Documents() {
 
             {message && <div className={`alert alert-${message.type} py-2`}>{message.text}</div>}
 
-            {/* FORM UPLOAD */}
+
             <form className="card-panel mb-4" onSubmit={handleUpload}>
                 <div className="row g-3 align-items-end">
                     <div className="col-12 col-md-3">
@@ -150,7 +147,7 @@ function Documents() {
                 </div>
             </form>
 
-            {/* DANH SÁCH */}
+
             <div className="card-panel">
                 <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
                     <h2 className="h6 fw-bold mb-0">Tài liệu của tôi ({documents.length})</h2>

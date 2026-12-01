@@ -1,6 +1,3 @@
-# =========================================================
-# FRONTEND - build ReactJS bằng Node, phục vụ bằng nginx
-# =========================================================
 FROM node:22-alpine AS build
 WORKDIR /app
 
@@ -9,7 +6,6 @@ RUN npm ci
 
 COPY . .
 
-# Biến VITE_* được "đóng gói" vào code lúc build
 ARG VITE_GOOGLE_CLIENT_ID=""
 ENV VITE_GOOGLE_CLIENT_ID=$VITE_GOOGLE_CLIENT_ID \
     VITE_API_URL=""

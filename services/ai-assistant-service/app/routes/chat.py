@@ -26,7 +26,6 @@ def _sse(event: str, data: dict) -> str:
 
 
 def _prepare(db: Session, body: AskRequest, user_id: int):
-    """Kiểm tra quyền, lấy/tạo hội thoại, lưu câu hỏi. Trả về (conv, subject, model, user_msg, history)."""
     model = body.model or settings.default_chat_model
     if model not in settings.models:
         raise HTTPException(status_code=400, detail=f"Model không được hỗ trợ. Chọn một trong: {', '.join(settings.models)}")
@@ -57,7 +56,7 @@ def ask(body: AskRequest, user_id: int = Depends(current_user_id), db: Session =
                 parts.append(payload)
             else:
                 sources = payload
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         logger.exception("Lỗi khi tạo câu trả lời")
         raise HTTPException(status_code=502, detail=friendly_error(exc))
     bot_msg = svc.save_bot_message(db, conv, "".join(parts), sources)
@@ -72,7 +71,6 @@ def ask(body: AskRequest, user_id: int = Depends(current_user_id), db: Session =
              description="Các sự kiện: `meta` (hội thoại + tin nhắn user) -> `token` (nhiều lần) -> `done` (tin nhắn bot kèm nguồn) "
                          "hoặc `error`.")
 def stream_message(body: AskRequest, user_id: int = Depends(current_user_id)):
-    # Dùng session riêng (không dùng Depends) vì generator còn chạy sau khi hàm này trả về
     with SessionLocal() as db:
         conv, subject, model, user_msg, history = _prepare(db, body, user_id)
         conv_data = ConversationOut.model_validate(conv).model_dump(mode="json")
@@ -89,12 +87,12 @@ def stream_message(body: AskRequest, user_id: int = Depends(current_user_id)):
                     yield _sse("token", {"text": payload})
                 else:
                     sources = payload
-        except GeneratorExit:  # người dùng đóng trang / bấm dừng giữa chừng -> lưu phần đã có
+        except GeneratorExit:
             if parts:
                 with SessionLocal() as db:
                     svc.save_bot_message(db, db.get(Conversation, conv_id), "".join(parts), [])
             raise
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             logger.exception("Lỗi khi tạo câu trả lời")
             yield _sse("error", {"detail": friendly_error(exc)})
             return
@@ -107,8 +105,7 @@ def stream_message(body: AskRequest, user_id: int = Depends(current_user_id)):
                 "bot_message": MessageOut.model_validate(bot_msg).model_dump(mode="json"),
             })
 
-    return StreamingResponse(event_stream(), media_type="text/event-stream",
-                             headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+    return StreamingResponse(event_stream(), media_type="text/event-stream", headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
 
 
 @router.get("/chat/conversations", response_model=list[ConversationOut], summary="Lịch sử chat của tôi")
@@ -123,8 +120,7 @@ def list_conversations(
     return db.scalars(stmt).all()
 
 
-@router.get("/chat/conversations/{conversation_id}/messages", response_model=list[MessageOut],
-            summary="Toàn bộ tin nhắn của một hội thoại")
+@router.get("/chat/conversations/{conversation_id}/messages", response_model=list[MessageOut], summary="Toàn bộ tin nhắn của một hội thoại")
 def list_messages(conversation_id: int, user_id: int = Depends(current_user_id), db: Session = Depends(get_db)):
     conv = svc.get_owned_conversation(db, conversation_id, user_id)
     return db.scalars(select(Message).where(Message.conversation_id == conv.id).order_by(Message.id)).all()
@@ -137,9 +133,7 @@ def delete_conversation(conversation_id: int, user_id: int = Depends(current_use
     db.commit()
 
 
-# ---- API nội bộ: learning-service gọi khi xóa môn học ----
-@router.delete("/internal/subjects/{subject_id}/conversations", status_code=204, tags=["Internal"],
-               summary="[Nội bộ] Xóa toàn bộ lịch sử chat của một môn học")
+@router.delete("/internal/subjects/{subject_id}/conversations", status_code=204, tags=["Internal"], summary="[Nội bộ] Xóa toàn bộ lịch sử chat của một môn học")
 def internal_delete_subject_conversations(subject_id: int, owner_id: int = Query(...), db: Session = Depends(get_db)):
     convs = db.scalars(select(Conversation).where(Conversation.subject_id == subject_id,
                                                   Conversation.user_id == owner_id)).all()

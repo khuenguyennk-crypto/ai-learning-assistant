@@ -9,12 +9,10 @@ const SUGGESTIONS = ["Tóm tắt nội dung chính của tài liệu", "Giải t
 function ChatBox({ subject, messages, sending, error, model, onModelChange, onSend }) {
     const bottomRef = useRef(null);
 
-    // Tự cuộn xuống tin nhắn mới nhất (đang stream thì cuộn tức thì để khỏi giật)
     useEffect(() => {
         bottomRef.current?.scrollIntoView({ behavior: sending ? "auto" : "smooth" });
     }, [messages, sending]);
 
-    // Chỉ hiện "đang trả lời..." khi chữ đầu tiên của bot chưa về
     const waitingFirstToken = sending && messages[messages.length - 1]?.role !== "assistant";
 
     return (

@@ -5,7 +5,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 class PageIn(BaseModel):
     page: int = Field(ge=1)
-    label: str = "trang"  # "trang" (PDF/DOCX có số trang) hoặc "phần" (TXT)
+    label: str = "trang"
     text: str
 
 
@@ -51,5 +51,5 @@ class SearchHit(BaseModel):
 
 
 class SearchResponse(BaseModel):
-    indexed_documents: int  # số tài liệu đã đọc xong trong môn (0 => chưa có gì để tìm)
+    indexed_documents: int
     hits: list[SearchHit]

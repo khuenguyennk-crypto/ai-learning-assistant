@@ -1,10 +1,3 @@
-"""
-Chuỗi RAG hỏi đáp (theo chatbot.py):
-
-    câu hỏi -> (viết lại câu nối tiếp) -> Hybrid search ở knowledge-service -> prompt nghiêm ngặt có trích dẫn
-            -> ChatOpenAI -> câu trả lời (stream) + nguồn trích dẫn
-"""
-
 import logging
 import re
 
@@ -26,7 +19,6 @@ answer_prompt = ChatPromptTemplate.from_messages([
 
 
 def condense_question(question: str, history: list, model: str) -> str:
-    """Viết lại câu hỏi nối tiếp thành câu hỏi độc lập (để tìm đúng tài liệu). Lỗi thì dùng câu gốc."""
     if not history:
         return question
     try:
@@ -35,7 +27,7 @@ def condense_question(question: str, history: list, model: str) -> str:
                     HumanMessage(content=f"Câu hỏi mới nhất cần viết lại: {question}")]
         rewritten = text_of(get_llm(model, effort="minimal").invoke(messages)).strip()
         return rewritten or question
-    except Exception:  # noqa: BLE001
+    except Exception:
         logger.exception("Không viết lại được câu hỏi nối tiếp, dùng câu gốc")
         return question
 
@@ -46,7 +38,6 @@ def _label(src: dict) -> str:
 
 
 def build_context(hits: list[dict]) -> tuple[str, list[dict]]:
-    """Gom các đoạn tìm được theo (tài liệu, trang) và đánh số nguồn [1], [2]..."""
     grouped: dict[tuple, dict] = {}
     for hit in hits:
         key = (hit["doc_id"], hit["page"], hit["page_end"])
@@ -69,7 +60,6 @@ def build_context(hits: list[dict]) -> tuple[str, list[dict]]:
 
 
 def used_sources(answer: str, sources: list[dict]) -> list[dict]:
-    """Chỉ giữ các nguồn [n] mà câu trả lời thực sự dùng."""
     if NOT_FOUND_TEXT in answer:
         return []
     used = set()
@@ -80,12 +70,6 @@ def used_sources(answer: str, sources: list[dict]) -> list[dict]:
 
 
 def stream_answer(subject: dict, user_id: int, question: str, history: list, model: str):
-    """
-    Generator trả về lần lượt:
-      ("token", "chữ ...")   nhiều lần
-      ("sources", [...])     một lần ở cuối (có thể rỗng)
-    history: danh sách message LangChain của các lượt trước (bộ nhớ hội thoại).
-    """
     if not settings.openai_api_key:
         raise RuntimeError(MISSING_KEY_MESSAGE)
 

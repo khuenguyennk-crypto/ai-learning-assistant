@@ -1,5 +1,3 @@
-"""Băm mật khẩu (bcrypt), tạo JWT, xác minh Google id_token."""
-
 from datetime import datetime, timedelta, timezone
 
 import bcrypt
@@ -33,7 +31,6 @@ def create_access_token(user_id: int, email: str) -> str:
 
 
 def verify_google_token(token: str) -> dict | None:
-    """Gọi Google để xác minh id_token. Trả về thông tin user hoặc None nếu token không hợp lệ."""
     client_id = settings.google_client_id.strip()
     if not client_id:
         raise RuntimeError("Chưa cấu hình GOOGLE_CLIENT_ID.")

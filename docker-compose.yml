@@ -1,11 +1,3 @@
-# =========================================================
-# AI LEARNING ASSISTANT - Docker Compose (microservices)
-# Chạy:   docker compose up -d --build
-# Web:    http://localhost:5173
-# API:    http://localhost:8000/docs   (API Gateway)
-# Swagger từng service (chỉ mở trên máy bạn): 8001 auth | 8002 learning | 8003 document | 8004 knowledge | 8005 assistant
-# =========================================================
-
 x-service-defaults: &service-defaults
   restart: unless-stopped
   depends_on:
@@ -14,7 +6,6 @@ x-service-defaults: &service-defaults
 
 services:
 
-  # ---------- PostgreSQL: 1 server, 5 database riêng (xem db/init-databases.sql) ----------
   postgres:
     image: postgres:16-alpine
     container_name: ala_postgres
@@ -33,7 +24,6 @@ services:
       retries: 20
     restart: unless-stopped
 
-  # ---------- Auth Service ----------
   auth-service:
     <<: *service-defaults
     build: ./services/auth-service
@@ -46,7 +36,6 @@ services:
     ports:
       - "127.0.0.1:8001:8000"
 
-  # ---------- Learning Service (môn học) ----------
   learning-service:
     <<: *service-defaults
     build: ./services/learning-service
@@ -58,7 +47,6 @@ services:
     ports:
       - "127.0.0.1:8002:8000"
 
-  # ---------- Document Service (upload + quản lý + parse tài liệu) ----------
   document-service:
     <<: *service-defaults
     build: ./services/document-service
@@ -75,7 +63,6 @@ services:
     ports:
       - "127.0.0.1:8003:8000"
 
-  # ---------- Knowledge Service (chunking, embeddings, FAISS, hybrid search) ----------
   knowledge-service:
     <<: *service-defaults
     build: ./services/knowledge-service
@@ -94,7 +81,6 @@ services:
     ports:
       - "127.0.0.1:8004:8000"
 
-  # ---------- AI Assistant Service (RAG hỏi đáp + lịch sử chat) ----------
   ai-assistant-service:
     <<: *service-defaults
     build: ./services/ai-assistant-service
@@ -111,7 +97,6 @@ services:
     ports:
       - "127.0.0.1:8005:8000"
 
-  # ---------- API Gateway ----------
   api-gateway:
     build: ./api-gateway
     container_name: ala_gateway
@@ -133,7 +118,6 @@ services:
       - "8000:8000"
     restart: unless-stopped
 
-  # ---------- Frontend ReactJS (nginx) ----------
   frontend:
     build:
       context: ./frontend

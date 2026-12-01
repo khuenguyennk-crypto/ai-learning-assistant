@@ -12,7 +12,6 @@ from .routes import documents
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     init_db()
-    # Tác vụ nền bị mất khi service khởi động lại -> đánh dấu lỗi để người dùng bấm đọc lại
     with SessionLocal() as db:
         db.execute(update(Document).where(Document.status == STATUS_PROCESSING).values(
             status=STATUS_FAILED, progress=0,

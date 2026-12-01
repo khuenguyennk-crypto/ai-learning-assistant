@@ -43,7 +43,6 @@ function Sidebar({
                 </div>
             </div>
 
-            {/* LỊCH SỬ CHAT (lưu trong CSDL) */}
             <div className="sidebar-section sidebar-history-section">
                 <div className="sidebar-section-header">
                     <h3>Lịch sử chat</h3>

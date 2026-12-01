@@ -1,6 +1,5 @@
 import { GoogleLogin } from "@react-oauth/google";
 
-// Google trả về "credential" (id_token) -> chuyển cho onCredential để gửi lên Auth Service
 function GoogleLoginButton({ onCredential, onError }) {
     return (
         <GoogleLogin

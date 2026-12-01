@@ -1,5 +1,3 @@
-"""Khởi tạo LLM (OpenAI qua LangChain) và tiện ích đọc kết quả stream."""
-
 from langchain_openai import ChatOpenAI
 
 from ..config import settings
@@ -16,7 +14,6 @@ def get_llm(model: str, effort: str | None = None) -> ChatOpenAI:
 
 
 def text_of(chunk) -> str:
-    """Lấy phần chữ của 1 chunk stream (content có thể là str hoặc list block)."""
     content = chunk.content
     if isinstance(content, str):
         return content

@@ -10,7 +10,6 @@ function formatDate(value) {
     return value ? new Date(value).toLocaleDateString("vi-VN") : "";
 }
 
-// Hộp thoại thêm / sửa môn học
 function SubjectModal({ subject, onClose, onSaved }) {
     const [form, setForm] = useState({
         code: subject?.code || "",
@@ -115,7 +114,6 @@ function Subjects() {
         }
     };
 
-    // Nút trên thẻ môn học: không để click lan ra làm mở trang chat
     const actions = (subject) => (
         <div className="subject-actions" onClick={(e) => e.stopPropagation()}>
             <button type="button" className="btn btn-sm btn-outline-secondary" title="Quản lý tài liệu"
