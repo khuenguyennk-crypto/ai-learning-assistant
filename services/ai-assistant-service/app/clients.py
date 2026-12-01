@@ -38,7 +38,7 @@ def search_knowledge(subject_id: int, user_id: int, query: str, top_k: int) -> d
             pass
         if not isinstance(detail, str):
             detail = ""
-        raise RuntimeError(detail or "Sẻver trả về lỗi khi tìm kiếm.")
+        raise RuntimeError(detail or "Server trả về lỗi khi tìm kiếm.")
     except httpx.HTTPError:
         raise RuntimeError("Không kết nối được server.")
     return response.json()

@@ -4,7 +4,8 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
 class AskRequest(BaseModel):
-    content: str = Field(min_length=1, max_length=4000, description="Câu hỏi của người dùng")    conversation_id: int | None = Field(default=None, description="Tiếp tục hội thoại cũ")
+    content: str = Field(min_length=1, max_length=4000, description="Câu hỏi của người dùng")
+    conversation_id: int | None = Field(default=None, description="Tiếp tục hội thoại cũ")
     subject_id: int | None = Field(default=None, description="Bắt buộc khi tạo hội thoại mới")
     model: str | None = Field(default=None, examples=["gpt-5-mini"])
 
